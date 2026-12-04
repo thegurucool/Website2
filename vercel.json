@@ -2,6 +2,17 @@
   "cleanUrls": true,
   "trailingSlash": false,
   "redirects": [
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/privacy", "destination": "/privacy-policy", "permanent": true },
+    { "source": "/security-policy", "destination": "/security", "permanent": true },
+    { "source": "/jointhewaitlist", "destination": "https://app.thegurucool.ai/signup", "permanent": true },
+    { "source": "/blog/teachers-struggling-financially-gallup-2026/:rest*", "destination": "/blog/teachers-financial", "permanent": true },
+    { "source": "/blog/philippines-deped-issues-formal-guidelines-approving-ai-use-in-public-schools", "destination": "/blog/philippines-deped", "permanent": true },
+    { "source": "/blog/if-no-one-changed-their-mind-did-anyone-learn", "destination": "/blog/did-anyone-learn", "permanent": true },
+    { "source": "/blog/ai-is-now-in-asian-classrooms-are-teachers-actually-ready-for-it", "destination": "/blog/ai-asian-classrooms", "permanent": true },
+    { "source": "/blog/what-singapores-startup-success-can-teach-us-about-growing-better-teachers", "destination": "/blog/singapore-teachers", "permanent": true },
+    { "source": "/blog/private-school-teachers-in-india-are-burning-out-heres-why", "destination": "/blog/india-burnout", "permanent": true },
+    { "source": "/blog/vietnam-just-made-one-of-asias-biggest-teacher-policy-shifts-heres-what-changed", "destination": "/blog/vietnam-reform", "permanent": true },
     { "source": "/posts/:slug", "destination": "/blog/:slug", "permanent": true }
   ],
   "rewrites": [
