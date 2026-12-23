@@ -18,6 +18,8 @@ Note: clean URLs (`/blog`, `/blog/:slug`) only work on Vercel, not on the local 
 
 Hosted on Vercel. Deploys automatically on push to `main`.
 
+After each deploy, the IndexNow GitHub Action (`.github/workflows/indexnow.yml`) tells Bing and other IndexNow search engines which pages changed. To resubmit the whole sitemap, run the IndexNow workflow by hand from the Actions tab, or run `scripts/indexnow.sh` locally.
+
 Routing rules live in `vercel.json` — clean URLs and rewrites that match the canonical paths in each page's `<link rel="canonical">`.
 
 ## Conventions
