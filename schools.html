@@ -57,7 +57,7 @@
       "name": "How do we get thegurucool for our school?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "thegurucool is now piloting. Schools can join the waitlist at thegurucool.ai to get early access to the institutional track."
+        "text": "Book a demo at thegurucool.ai/schools or email admin@thegurucool.ai, and we will walk you through how thegurucool works for your school and your teachers. Individual teachers can also sign up free at app.thegurucool.ai/signup and start right away."
       }
     }
   ]
@@ -145,7 +145,7 @@
 .uc-title{font-family:'Montserrat',sans-serif;font-size:1.15rem;font-weight:600;color:var(--black);line-height:1.3;letter-spacing:-.2px;}
 .uc-body{font-size:.92rem;color:#444;line-height:1.65;font-weight:400;}
 
-/* === Waitlist === */
+/* === Book a demo === */
 .wl-section{background:var(--black);padding:5rem 2.5rem 6rem;}
 .wl-wrap{max-width:540px;margin:0 auto;}
 .wl-header{text-align:center;margin-bottom:2.5rem;}
@@ -212,7 +212,7 @@
       <span class="sub-eyebrow-pill">For School Leaders</span>
       <h1>See every teacher's growth. <em>Close every gap.</em></h1>
       <p class="sub-hero-sub">Finally know where every teacher stands and give them a clear path to grow. thegurucool makes teacher professional development measurable, structured, and visible across your whole school.</p>
-      <a class="sub-hero-cta" href="#waitlist">Book a Demo <span>→</span></a>
+      <a class="sub-hero-cta" href="#book-a-demo">Book a Demo <span>→</span></a>
     </div>
     <div class="sub-hero-img-wrap">
       <picture>
@@ -366,13 +366,13 @@
   </div>
 </section>
 
-<!-- WAITLIST -->
-<section id="waitlist" class="wl-section">
+<!-- BOOK A DEMO -->
+<section id="book-a-demo" class="wl-section">
   <div class="wl-wrap">
     <div class="wl-header">
-      <span class="sub-section-label">Early access</span>
-      <h2>Get your school on the list</h2>
-      <p>Early access is now open. Schools that join now get priority onboarding and direct input into what we build next.</p>
+      <span class="sub-section-label">Book a demo</span>
+      <h2>See how thegurucool works for your school</h2>
+      <p>Tell us a little about your school and we'll set up a time to walk you through the platform and how your teachers would use it.</p>
     </div>
     <div class="wl-card" id="wl-card">
       <div id="wl-form-body">
@@ -448,7 +448,7 @@
       </div>
       <div id="wl-success" style="display:none;text-align:center;padding:2rem 1rem;">
         <div style="font-size:3.5rem;margin-bottom:1.2rem;">🎉</div>
-        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:700;color:#111;margin-bottom:.6rem;">You're on the list.</div>
+        <div style="font-family:'Montserrat',sans-serif;font-size:2rem;font-weight:700;color:#111;margin-bottom:.6rem;">Thanks, we've got your details.</div>
         <p style="font-size:.92rem;color:#555;line-height:1.75;max-width:340px;margin:0 auto;">We'll be in touch within 48 hours with next steps for your school.</p>
       </div>
     </div>
@@ -465,6 +465,9 @@ const obs = new IntersectionObserver(entries => {
   entries.forEach((e,i) => { if(e.isIntersecting) setTimeout(()=>e.target.classList.add('in'),i*70); });
 },{threshold:0.08});
 document.querySelectorAll('.r').forEach(el=>obs.observe(el));
+
+// Older links point to /schools#waitlist, so send them to the demo form.
+if (location.hash === '#waitlist') { location.replace('#book-a-demo'); }
 
 async function submitWaitlist(e) {
   if (e) e.preventDefault();

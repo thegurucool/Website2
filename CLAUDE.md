@@ -29,7 +29,7 @@ thegurucool.ai is an AI-powered, competency-based professional development platf
     └── mandatory-cpd-teacher-professional-development-industries.html
 ```
 
-All pages share the same nav: **Home · For Teachers · For Schools · Blog · Join waitlist (CTA)**. The CTA label varies — "Join waitlist" on most pages, "Request early access" on `schools.html`.
+All pages share the same nav: **Home · For Teachers · For Schools · Blog · Log in / Sign Up (CTA)**. The CTA links to https://app.thegurucool.ai/signup. School pages link to the demo form at `/schools#book-a-demo`.
 
 ---
 
@@ -159,7 +159,7 @@ Valid `data-cat` values: `research`, `policy`, `wellbeing`, `opinion`
 
 | Section | ID / Class | Notes |
 |---|---|---|
-| Nav | `<nav>` | Fixed. Contains logo, Home, For Teachers, For Schools, Blog, Join waitlist CTA |
+| Nav | `<nav>` | Fixed. Contains logo, Home, For Teachers, For Schools, Blog, Log in / Sign Up CTA |
 | Hero | `.hero.ruled-bg` | Dark bg. H1 (Montserrat 400, italic `<em>` accent in orange), sub, CTA button, browser mockup |
 | Marquee | `.marquee` | Horizontal scrolling tagline strip |
 | TEACH-AI Framework | `.framework-section` | Dark bg. Split layout: foundations left, domains right |
@@ -182,7 +182,7 @@ Both subpages share the same scaffold:
 | Pain (teachers) / Problem (schools) | `.pain` / `.problem` | Light bg. Copy left + 2×2 `.stat-grid` of `.stat-card` on right |
 | Product blocks | `.product-blocks` | Three `.feat-panel` blocks, lifted verbatim from the old homepage toggle |
 | Use cases (schools only) | `.use-cases` | Three `.uc-card` grid (Principals / HODs / EdTech) |
-| Waitlist | `.wl-section` | Submits to same Brevo endpoint as homepage |
+| Book a demo (schools) | `.wl-section` at `#book-a-demo` | Submits to same Brevo endpoint as homepage |
 | Footer | `<footer>` | Identical to homepage |
 
 The dashboard mockups inside the product blocks (`.screen-analytics`, `.san-*`, `.screen-coach`) are interactive HTML/CSS, not static images — keep the inline `<style>` block for these classes in each subpage.
@@ -266,13 +266,13 @@ Post pages also need:
 
 ---
 
-## Pilot Context (Q2 2026)
+## Product Status
 
-- Status: **Pilot stage, Q2 2026**
+- Status: **Live.** Teachers sign up free at app.thegurucool.ai/signup and start right away. Schools book a demo or email the team.
+- Never describe the platform as a pilot, beta, pre-launch, early access or waitlist in any public copy, meta description, structured data or llms.txt.
 - Geography: Southeast Asia (SG, PH, ID, MY, VN, TH) + India
 - Contact: `admin@thegurucool.ai`
 - Pricing: free for individual teachers (app.thegurucool.ai/signup). Schools contact admin@thegurucool.ai for pricing details.
-- Do not claim GA launch or live product unless instructed
 
 ---
 
