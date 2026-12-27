@@ -1,4 +1,4 @@
-# theGurucool.ai — Website
+# thegurucool.ai — Website
 
 ## What This Is
 
@@ -98,7 +98,7 @@ Copy any existing post as a template, e.g. `posts/india-burnout.html`. Save as `
 Update these fields in the new file:
 ```html
 <!-- <title> tag -->
-<title>[Post Title] | theGurucool.ai</title>
+<title>[Post Title] | thegurucool.ai</title>
 
 <!-- Meta description -->
 <meta name="description" content="[150-char description]"/>
@@ -164,7 +164,7 @@ Valid `data-cat` values: `research`, `policy`, `wellbeing`, `opinion`
 | Marquee | `.marquee` | Horizontal scrolling tagline strip |
 | TEACH-AI Framework | `.framework-section` | Dark bg. Split layout: foundations left, domains right |
 | How it works | `.how-section` | 4 steps with animated circles on scroll |
-| Waitlist form | `#waitlist` | Light bg. Submit calls `submitWaitlist()`, posts to Brevo, shows success state |
+| Closing CTA | `#waitlist` | Dark bg. Sign-up button linking to the app. No form (the id is kept for older links) |
 | Footer | `<footer>` | Dark bg |
 
 The "Built for teachers. Visible to schools." platform toggle section (formerly `#panels-teacher` / `#panels-school` with `switchToggle()`) was removed from `index.html`. The teacher and school panel HTML now lives on `teachers.html` and `schools.html` respectively, always visible (no toggle).
@@ -182,7 +182,7 @@ Both subpages share the same scaffold:
 | Pain (teachers) / Problem (schools) | `.pain` / `.problem` | Light bg. Copy left + 2×2 `.stat-grid` of `.stat-card` on right |
 | Product blocks | `.product-blocks` | Three `.feat-panel` blocks, lifted verbatim from the old homepage toggle |
 | Use cases (schools only) | `.use-cases` | Three `.uc-card` grid (Principals / HODs / EdTech) |
-| Book a demo (schools) | `.wl-section` at `#book-a-demo` | Submits to same Brevo endpoint as homepage |
+| Book a demo (schools) | `.wl-section` at `#book-a-demo` | The only form on the site. Submits to the Brevo endpoint |
 | Footer | `<footer>` | Identical to homepage |
 
 The dashboard mockups inside the product blocks (`.screen-analytics`, `.san-*`, `.screen-coach`) are interactive HTML/CSS, not static images — keep the inline `<style>` block for these classes in each subpage.
@@ -195,14 +195,14 @@ The schools hero right column references `/images/school-dashboard.png` with an 
 
 ```js
 submitWaitlist(event)
-// All three pages share this function. POSTs the form to the Brevo
+// Used by the demo form on schools.html. POSTs the form to the Brevo
 // (sibforms.com) endpoint via fetch with `mode: 'no-cors'`, hides
 // #wl-form-body and shows #wl-success on completion.
 // Note: no-cors means the JS can't actually verify Brevo accepted
 // the submission — the success state shows whenever the request is
 // dispatched. Verify in the Brevo dashboard.
 
-toggleChip2(el)  // index.html only — chip-style role picker on the homepage waitlist.
+toggleChip2(el)  // index.html only — unused, left over from the old homepage form.
 ```
 
 ## JavaScript Functions (blog.html)
@@ -218,7 +218,7 @@ filterCat(btn, cat)
 ## SEO Requirements
 
 Every page must have:
-- Unique `<title>` — format: `[Page/Post Title] | theGurucool.ai`
+- Unique `<title>` — format: `[Page/Post Title] | thegurucool.ai`
 - Unique `<meta name="description">` — 150–160 chars
 - `<link rel="canonical" href="https://thegurucool.ai/[path]"/>`
 - Open Graph: `og:title`, `og:description`, `og:image`, `og:url`
@@ -256,7 +256,7 @@ Post pages also need:
 
 ### Teacher view (3 panels):
 1. **Competency Assessment** — 140 scenario-based questions, 7 domains, 25 minutes
-2. **GuruCool, your personal AI Tutor** — Guide / Analyst / Examiner modes
+2. **The Guru, your personal AI Coach** — Guide / Analyst / Examiner modes
 3. **Personal Dashboard** — domain scores, earned badges, next milestone
 
 ### School view (3 panels):
@@ -284,9 +284,8 @@ Post pages also need:
 - The font stack (Montserrat only — no Fraunces, DM Sans, Inter, Roboto, or system fonts)
 - The nav structure across pages (must stay consistent)
 
-### Waitlist form fields by page
-- `index.html`: FIRSTNAME, LASTNAME, EMAIL, SCHOOL, ROLE (chips)
-- `teachers.html`: FIRSTNAME, EMAIL, SCHOOL, ROLE (select), COUNTRY
+### Demo form fields
 - `schools.html`: FIRSTNAME, LASTNAME, EMAIL, SCHOOL, ROLE, COUNTRY, NUMTEACHERS
+- `index.html` and `teachers.html` no longer have a form. Their `submitWaitlist()` code is unused.
 
 Field names are uppercase to match Brevo's expected contact attribute keys. Unmapped fields (e.g. NUMTEACHERS) are silently dropped by Brevo until configured in the dashboard.
