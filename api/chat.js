@@ -50,31 +50,75 @@ DO NOT
 - Answer any question not directly related to thegurucool.ai`;
 
 const MAX_MESSAGES = 10;
+const MAX_CHARS = { user: 1000, assistant: 2500 };
+const MAX_BODY_CHARS = 40000;
+
+const ALLOWED_HOSTS = ['thegurucool.ai', 'www.thegurucool.ai'];
+
+// Best-effort limit. Each edge instance keeps its own count, so a Vercel
+// Firewall rate limit on /api/chat is still needed for a hard cap.
+const RATE_LIMIT = 10;
+const RATE_WINDOW_MS = 60 * 1000;
+const hits = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  if (hits.size > 5000) {
+    for (const [key, entry] of hits) {
+      if (now - entry.start > RATE_WINDOW_MS) hits.delete(key);
+    }
+  }
+  const entry = hits.get(ip);
+  if (!entry || now - entry.start > RATE_WINDOW_MS) {
+    hits.set(ip, { start: now, count: 1 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > RATE_LIMIT;
+}
+
+// Same host covers Vercel preview deployments.
+function isAllowedOrigin(req) {
+  try {
+    const host = new URL(req.headers.get('origin')).host;
+    return ALLOWED_HOSTS.includes(host) || host === new URL(req.url).host;
+  } catch {
+    return false;
+  }
+}
+
+// Only visitor and coach turns get through, so a caller cannot add system
+// instructions of their own.
+function cleanMessages(messages) {
+  return messages
+    .filter((m) => m && Object.hasOwn(MAX_CHARS, m.role) && typeof m.content === 'string' && m.content.trim())
+    .slice(-MAX_MESSAGES)
+    .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS[m.role]) }));
+}
 
 export default async function handler(req) {
-  if (req.method === 'OPTIONS') {
-    return new Response(null, {
-      headers: {
-        'Access-Control-Allow-Origin': '*',
-        'Access-Control-Allow-Methods': 'POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
-      },
-    });
-  }
-
   if (req.method !== 'POST') {
     return new Response('Method not allowed', { status: 405 });
   }
 
+  if (!isAllowedOrigin(req)) {
+    return new Response('Forbidden', { status: 403 });
+  }
+
+  const ip = req.headers.get('x-real-ip') || 'unknown';
+  if (isRateLimited(ip)) {
+    return new Response('Too many requests', { status: 429, headers: { 'Retry-After': '60' } });
+  }
+
   let messages;
   try {
-    ({ messages } = await req.json());
-    if (!Array.isArray(messages) || messages.length === 0) throw new Error();
+    const body = await req.text();
+    if (body.length > MAX_BODY_CHARS) return new Response('Message too long', { status: 413 });
+    messages = cleanMessages(JSON.parse(body).messages);
+    if (messages.at(-1)?.role !== 'user') throw new Error();
   } catch {
     return new Response('Invalid request', { status: 400 });
   }
-
-  const capped = messages.slice(-MAX_MESSAGES);
 
   const upstream = await fetch('https://api.openai.com/v1/chat/completions', {
     method: 'POST',
@@ -84,7 +128,7 @@ export default async function handler(req) {
     },
     body: JSON.stringify({
       model: 'gpt-4o-mini',
-      messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...capped],
+      messages: [{ role: 'system', content: SYSTEM_PROMPT }, ...messages],
       stream: true,
       max_tokens: 400,
       temperature: 0.65,
@@ -99,7 +143,6 @@ export default async function handler(req) {
     headers: {
       'Content-Type': 'text/event-stream',
       'Cache-Control': 'no-cache',
-      'Access-Control-Allow-Origin': '*',
     },
   });
 }

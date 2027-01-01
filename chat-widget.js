@@ -142,7 +142,7 @@
       </div>
       <div id="guru-messages"></div>
       <div id="guru-input-row">
-        <textarea id="guru-input" rows="1" placeholder="Ask me anything…" aria-label="Message"></textarea>
+        <textarea id="guru-input" rows="1" maxlength="1000" placeholder="Ask me anything…" aria-label="Message"></textarea>
         <button id="guru-send" aria-label="Send">
           <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
             <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
@@ -239,9 +239,15 @@
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages }),
+        body: JSON.stringify({ messages: messages.slice(-10) }),
       });
 
+      if (res.status === 429) {
+        typing.remove();
+        messages.pop();
+        renderMessage('bot', 'You have sent a lot of messages in a short time. Please wait a minute and try again.');
+        return;
+      }
       if (!res.ok) throw new Error('Request failed');
 
       typing.remove();
