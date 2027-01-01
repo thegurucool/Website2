@@ -194,6 +194,11 @@
 .san-table-row:hover{background:#f4f3f1 !important;}
 .san-status.on-track{background:#E9F7EE;color:#1a7f37;}
 .san-status.needs-att{background:#FFF3EE;color:#B4441A;}
+.sample-pill{margin-left:auto;font-size:.62rem;font-weight:600;padding:.2rem .6rem;border-radius:50px;background:#F4F3F1;color:#1a1a1a;white-space:nowrap;font-family:'Montserrat',sans-serif;}
+.san-topbar .san-title{margin:0;}
+.dept-view .san-table-head,.dept-view .san-table-row{grid-template-columns:1fr 64px 64px 92px;}
+.dept-view small{color:#6b6b6b;font-size:.62rem;}
+@media(max-width:560px){.dept-view .san-table-head,.dept-view .san-table-row{grid-template-columns:1fr 40px 40px 84px;}.dept-view .san-teacher-name{flex-wrap:wrap;gap:0 .3rem;}}
 .san-title,.sc-name,.san-heading,.san-teacher-name,.san-score,.san-stat-n{color:#1a1a1a !important;}
 </style>
 </head>
@@ -224,7 +229,7 @@
       <p class="sub-hero-sub">Finally know where every teacher stands and give them a clear path to grow. thegurucool makes teacher professional development measurable, structured, and visible across your whole school.</p>
       <a class="sub-hero-cta" href="#book-a-demo">Book a Demo <span>→</span></a>
     </div>
-    <div><div class="sd" role="img" aria-label="thegurucool.ai school-level AI competency dashboard">
+    <div><div class="sd" role="img" aria-label="thegurucool.ai school-level AI competency dashboard, shown with sample data">
 <style>
 .sd{position:relative;padding:2.5rem 1rem 3rem;font-family:'Montserrat',sans-serif;text-align:left;}
 .sd-glow{position:absolute;inset:10% 5%;background:radial-gradient(ellipse at center,rgba(var(--orange-rgb),.32),transparent 70%);filter:blur(30px);pointer-events:none;}
@@ -265,7 +270,7 @@
 </style>
 <div class="sd-glow"></div>
 <div class="sd-win">
-  <div class="sd-top"><img src="/images/logo_dark.png" alt=""><div><b>School overview</b><span>AI competency across your staff</span></div><div class="sd-term">This term</div></div>
+  <div class="sd-top"><img src="/images/logo_dark.png" alt=""><div><b>School overview</b><span>AI competency across your staff</span></div><div class="sd-term">Sample data</div></div>
   <div class="sd-body">
     <div class="sd-kpis">
       <div class="sd-kpi"><b>42</b><span>Teachers enrolled</span></div>
@@ -381,7 +386,7 @@
           <div class="fp-chips"><span class="fp-chip accent">Per teacher</span><span class="fp-chip">Domain breakdown</span><span class="fp-chip">Progress over time</span></div>
         </div>
         <div class="screen-coach">
-          <div class="sc-topbar"><div class="sc-dots"><div class="sa-dot" style="background:#FF5F57"></div><div class="sa-dot" style="background:#FEBC2E"></div><div class="sa-dot" style="background:#28C840"></div></div><span class="sc-name" style="font-size:.72rem;">Teacher Profile · Ms. Priya N.</span></div>
+          <div class="sc-topbar"><div class="sc-dots"><div class="sa-dot" style="background:#FF5F57"></div><div class="sa-dot" style="background:#FEBC2E"></div><div class="sa-dot" style="background:#28C840"></div></div><span class="sc-name" style="font-size:.72rem;">Teacher Profile · Ms. Priya N.</span><span class="sample-pill">Sample data</span></div>
           <div style="padding:1rem;">
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-bottom:1rem;">
               <div class="san-stat"><div class="san-stat-n">52%</div><div class="san-stat-l">AI competency</div></div>
@@ -412,22 +417,21 @@
           <div class="fp-chips"><span class="fp-chip">For principals</span><span class="fp-chip accent">Live data</span><span class="fp-chip">Board-ready</span></div>
         </div>
         <div class="screen-analytics">
-          <div class="san-topbar"><div class="san-dots"><div class="sa-dot" style="background:#FF5F57"></div><div class="sa-dot" style="background:#FEBC2E"></div><div class="sa-dot" style="background:#28C840"></div></div><div class="san-title">School Overview</div></div>
-          <div class="san-body">
-            <div class="san-heading">School AI Competency</div>
-            <div class="san-subhead">24 teachers across 6 departments</div>
+          <div class="san-topbar"><div class="san-dots"><div class="sa-dot" style="background:#FF5F57"></div><div class="sa-dot" style="background:#FEBC2E"></div><div class="sa-dot" style="background:#28C840"></div></div><div class="san-title">Department View</div><span class="sample-pill">Sample data</span></div>
+          <div class="san-body dept-view">
+            <div class="san-heading">AI competency by department</div>
+            <div class="san-subhead">42 teachers across 4 departments, school target 65%</div>
             <div class="san-stat-row">
-              <div class="san-stat"><div class="san-stat-n">68%</div><div class="san-stat-l">School avg</div></div>
-              <div class="san-stat"><div class="san-stat-n">47</div><div class="san-stat-l">Badges</div></div>
-              <div class="san-stat"><div class="san-stat-n">17/24</div><div class="san-stat-l">On track</div></div>
-              <div class="san-stat"><div class="san-stat-n" style="font-size:.8rem">Ethical Intelligence</div><div class="san-stat-l">Top gap</div></div>
+              <div class="san-stat"><div class="san-stat-n">61%</div><div class="san-stat-l">School avg</div></div>
+              <div class="san-stat"><div class="san-stat-n">312</div><div class="san-stat-l">Learning hours</div></div>
+              <div class="san-stat"><div class="san-stat-n">2 of 4</div><div class="san-stat-l">Depts on track</div></div>
+              <div class="san-stat"><div class="san-stat-n">9</div><div class="san-stat-l">Teachers flagged</div></div>
             </div>
-            <div style="font-size:.68rem;font-weight:600;color:var(--scr-muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.5rem;">By Department</div>
-            <div class="san-table-head"><span>Department</span><span style="text-align:center">Avg Score</span><span style="text-align:center">Badges</span><span style="text-align:center">Status</span></div>
-            <div class="san-table-row"><div class="san-teacher-name">📐 Mathematics</div><div class="san-score">78%</div><div class="san-badge-count">12</div><div class="san-status on-track">Leading</div></div>
-            <div class="san-table-row"><div class="san-teacher-name">🔬 Science</div><div class="san-score">68%</div><div class="san-badge-count">8</div><div class="san-status on-track">On track</div></div>
-            <div class="san-table-row"><div class="san-teacher-name">📚 English</div><div class="san-score">54%</div><div class="san-badge-count">4</div><div class="san-status needs-att">Needs support</div></div>
-            <div class="san-table-row"><div class="san-teacher-name">🌍 Humanities</div><div class="san-score">49%</div><div class="san-badge-count">3</div><div class="san-status needs-att">Needs support</div></div>
+            <div class="san-table-head"><span>Department</span><span style="text-align:center">Avg</span><span style="text-align:center">Hours</span><span style="text-align:center">Status</span></div>
+            <div class="san-table-row"><div class="san-teacher-name">📐 Mathematics <small>10 teachers</small></div><div class="san-score">70%</div><div class="san-badge-count">78</div><div class="san-status on-track">On track</div></div>
+            <div class="san-table-row"><div class="san-teacher-name">🔬 Science <small>9 teachers</small></div><div class="san-score">66%</div><div class="san-badge-count">70</div><div class="san-status on-track">On track</div></div>
+            <div class="san-table-row"><div class="san-teacher-name">📚 English <small>12 teachers</small></div><div class="san-score">54%</div><div class="san-badge-count">84</div><div class="san-status needs-att">Needs support</div></div>
+            <div class="san-table-row"><div class="san-teacher-name">🌍 Humanities <small>11 teachers</small></div><div class="san-score">56%</div><div class="san-badge-count">80</div><div class="san-status needs-att">Needs support</div></div>
           </div>
         </div>
       </div>
