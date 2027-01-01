@@ -54,7 +54,8 @@ footer{background:#0A0A0A;padding:2rem 2.5rem;display:flex;align-items:center;ju
 .footer-logo{display:flex;align-items:center;gap:.75rem;}
 .footer-name{font-family:'Montserrat',sans-serif;font-size:1rem;font-style:italic;color:var(--chalk);}
 footer p{font-size:.78rem;color:rgba(240,237,232,.6);font-weight:300;}
-.footer-links{display:flex;gap:1.5rem;}
+.footer-links{display:flex;flex-wrap:wrap;gap:1.5rem;}
+@media(max-width:900px){footer .footer-links{gap:.75rem 1.5rem;}}
 .footer-links a,.footer-links button{font-size:.78rem;color:rgba(240,237,232,.65);text-decoration:none;background:none;border:none;font-family:'Montserrat',sans-serif;cursor:pointer;transition:color .15s;}
 .footer-links a:hover,.footer-links button:hover{color:var(--chalk);}
 
